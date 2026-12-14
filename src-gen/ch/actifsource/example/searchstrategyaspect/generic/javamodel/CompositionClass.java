@@ -24,6 +24,10 @@ public class CompositionClass extends DynamicResource implements ICompositionCla
     super(ICompositionClass.TYPE_ID);
   }
   
+  public CompositionClass(ch.actifsource.core.Resource resource) {
+    super(resource, ICompositionClass.TYPE_ID);
+  }
+  
   public CompositionClass(IDynamicResourceRepository resourceRepository, ch.actifsource.core.Resource resource) {
     super(resourceRepository, resource, ICompositionClass.TYPE_ID);
   }
@@ -78,4 +82,4 @@ public class CompositionClass extends DynamicResource implements ICompositionCla
   }
   
 }
-/* Actifsource ID=[4d723cb5-db37-11de-82b8-17be2e034a3b,84759c2c-98ee-11ea-8ef1-cb1cd2be9da3,129RHptSKhOKlwKalUqSJE99K/M=] */
+/* Actifsource ID=[4d723cb5-db37-11de-82b8-17be2e034a3b,84759c2c-98ee-11ea-8ef1-cb1cd2be9da3,NYGGMwVFfiitcGw83XStlx0D9Bk=] */
