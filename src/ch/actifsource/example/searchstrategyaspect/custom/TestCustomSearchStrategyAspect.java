@@ -3,7 +3,6 @@ package ch.actifsource.example.searchstrategyaspect.custom;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.CheckForNull;
-import org.eclipse.jface.viewers.StyledString;
 import ch.actifsource.core.INode;
 import ch.actifsource.core.PackagedResource;
 import ch.actifsource.core.Statement;
@@ -14,11 +13,13 @@ import ch.actifsource.example.searchstrategyaspect.generic.GenericPackage;
 import ch.actifsource.ui.search.label.ElementLabelProvider.Mode;
 import ch.actifsource.ui.search.query.IActifsourceSearchQuery;
 import ch.actifsource.ui.search.query.strategy.aspect.SimpleHierarchySearchStrategyAspect;
-import ch.actifsource.ui.search.styler.Stylers;
 import ch.actifsource.ui.search.util.AsMatch;
 import ch.actifsource.ui.search.util.ICustomElement;
 import ch.actifsource.ui.widget.cache.IImageReference;
 import ch.actifsource.util.ObjectUtil;
+import ch.actifsource.util.character.IStyledString;
+import ch.actifsource.util.character.StringStyler;
+import ch.actifsource.util.character.StyledText;
 
 
 public class TestCustomSearchStrategyAspect extends SimpleHierarchySearchStrategyAspect {
@@ -101,12 +102,12 @@ public class TestCustomSearchStrategyAspect extends SimpleHierarchySearchStrateg
    ********************/
   
   @Override
-  protected StyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, ICustomElement element, AsMatch match) {
+  protected IStyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, ICustomElement element, AsMatch match) {
     // Default use the name from the toString function inside the ICustomElement.
     // return getCustomElementText(element);
     TestCustomElement customElement = ObjectUtil.cast(element, TestCustomElement.class);
-    StyledString result = new StyledString();
-    result.append(Select.simpleName(executor, customElement.getRoot().getResource()), Stylers.getAdditionalInfoStyler());
+    StyledText result = new StyledText();
+    result.append(Select.simpleName(executor, customElement.getRoot().getResource()), StringStyler.AdditionalInfoStyler);
     result.append("->");
     result.append(Select.simpleName(executor, customElement.getResource().getResource()));
     return result;

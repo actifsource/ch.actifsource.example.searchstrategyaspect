@@ -3,7 +3,6 @@ package ch.actifsource.example.searchstrategyaspect.hierarchy;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.CheckForNull;
-import org.eclipse.jface.viewers.StyledString;
 import ch.actifsource.core.INode;
 import ch.actifsource.core.PackagedResource;
 import ch.actifsource.core.Statement;
@@ -17,6 +16,7 @@ import ch.actifsource.ui.search.query.strategy.aspect.SimpleHierarchySearchStrat
 import ch.actifsource.ui.search.util.AsMatch;
 import ch.actifsource.ui.search.util.ICustomElement;
 import ch.actifsource.ui.widget.cache.IImageReference;
+import ch.actifsource.util.character.IStyledString;
 
 
 public class TestHierarchySearchStrategyAspect extends SimpleHierarchySearchStrategyAspect {
@@ -68,27 +68,27 @@ public class TestHierarchySearchStrategyAspect extends SimpleHierarchySearchStra
    ********************/
   
   @Override
-  protected StyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, Statement statement, AsMatch match) {
+  protected IStyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, Statement statement, AsMatch match) {
     return super.getDisplayText(executor, mode, parent, statement, match);
   }
 
   @Override
-  protected StyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, PackagedResource packagedResource, AsMatch match) {
+  protected IStyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, PackagedResource packagedResource, AsMatch match) {
     return super.getDisplayText(executor, mode, parent, packagedResource, match);
   }
 
   @Override
-  protected StyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, INode node, AsMatch match) {
+  protected IStyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, INode node, AsMatch match) {
     return super.getDisplayText(executor, mode, parent, node, match);
   }
   
   @Override
-  protected StyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, ch.actifsource.core.Package pkg, AsMatch match) {
+  protected IStyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, ch.actifsource.core.Package pkg, AsMatch match) {
     return super.getDisplayText(executor, mode, parent, pkg, match);
   }
   
   @Override
-  protected StyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, ICustomElement element, AsMatch match) {
+  protected IStyledString getDisplayText(IReadJobExecutor executor, Mode mode, @CheckForNull Object parent, ICustomElement element, AsMatch match) {
     return super.getDisplayText(executor, mode, parent, element, match);
   }
   
